@@ -83,6 +83,24 @@
           "imported_sha256": "2bf54bc5e5eed6f8c78b2dbe99bfcfcc0e0221e0c11dbf07ff0f27effb2aed76"
         }
       ]
+    },
+    {
+      "repository": "https://github.com/AminBlg/SimpleEnglish.git",
+      "ref": "main",
+      "path": "skills/simple-english",
+      "single_skill": true,
+      "plugin": "productivity",
+      "license": "MIT",
+      "skills": [
+        {
+          "name": "simple-english",
+          "local_path": "plugins/productivity/skills/simple-english",
+          "imported_commit": "734fff77690391ec107790eb8faebf2af599d28d",
+          "imported_sha256": "8b25d629b35aad15af859ce66f1ce4313e77e861d56e51e60337825c3e96773e",
+          "local_baseline_sha256": "d7be8b5b77ab19cf09677ed93e5770d0a8d543c7560ccd4b0c22a10979c2e287",
+          "import_history": "v3.0.1. Kept SKILL.md and references/{word-swaps,use-cases,strict-vocabulary,rule-catalog}.md. Left out scripts/ and references/level-{full,ultra}.md (they need Python scripts and network) and the Node hooks and output style. SKILL.md: lite level only, one-line description, source in metadata."
+        }
+      ]
     }
   ]
 }

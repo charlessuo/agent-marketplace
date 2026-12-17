@@ -1,6 +1,6 @@
 # productivity
 
-Focused communication, editing, reporting, and collaborative decision-making skills for Claude Code, Codex, and Hermes.
+Focused communication, editing, reporting, plain English, and collaborative decision-making skills for Claude Code, Codex, and Hermes.
 
 ## Install
 
@@ -51,6 +51,17 @@ summary, PR text, a notice): outcome first, facts over narrative, one finding
 per line, nothing the reader can't use. It carries unslop's sentence-level
 rules that matter for a report, without unslop's "Adding soul": a report has no
 voice to add. Claude loads it for any report or hand-over it writes.
+
+### simple-english
+
+Writes and rewrites text in plain English by the rules of ASD-STE100
+Simplified Technical English: complete sentences, active voice, simple tenses,
+one word for one meaning, and the condition before the command. It also covers
+chat replies, and a Strict mode applies when the user names STE or compliance.
+Vendored from [AminBlg/SimpleEnglish](https://github.com/AminBlg/SimpleEnglish/tree/v3.0.1/skills/simple-english)
+v3.0.1 under the MIT license. This copy has only the lite level, which needs no
+scripts and no network. The full and ultra levels, their scripts, and the
+upstream hooks are not included.
 
 ### grilling
 
