@@ -10,8 +10,8 @@
     {
       "name": "productivity",
       "displayName": "Productivity",
-      "description": "Skills for focused communication, editing, reporting, and collaborative decision-making. Includes i-have-adhd, unslop, plain-report, and grilling.",
-      "version": "0.4.0",
+      "description": "Skills for focused communication, editing, reporting, plain English, and collaborative decision-making. Includes i-have-adhd, unslop, plain-report, simple-english, and grilling.",
+      "version": "0.5.0",
       "author": {
         "name": "Chao Suo",
         "email": "charlessuo@gmail.com"

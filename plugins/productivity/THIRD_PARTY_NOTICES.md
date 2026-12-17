@@ -27,3 +27,14 @@ its local baseline and observed upstream commit are recorded in
 The "Plain sentences" section adapts reporting-relevant rules from the unslop
 skill above (Copyright (c) 2026 Lauren Tan, MIT License). License text:
 `licenses/cursor-unslop-MIT.txt`.
+
+## simple-english
+
+Copyright (c) 2026 AminBlg. Vendored from
+https://github.com/AminBlg/SimpleEnglish/tree/v3.0.1/skills/simple-english
+(v3.0.1, commit 734fff77690391ec107790eb8faebf2af599d28d) under the MIT License.
+The local copy has only the lite level. It leaves out the `scripts/` folder,
+`references/level-full.md`, and `references/level-ultra.md`, and it shortens
+the frontmatter. The import commit and both content hashes are in
+`../../skill-sources.json`. License text:
+`licenses/aminblg-simple-english-MIT.txt`.
