@@ -33,7 +33,7 @@ hermes plugins enable software-development-pipeline
 
 ## Skills
 
-- `to-spec` — turn requirements into a spec, decision records, and work items.
+- `to-spec` — turn requirements into a spec, decision records, and work items whose acceptance criteria are numbered Given/When/Then requirements.
 - `tdd` — implement one behavior-focused vertical slice at a time.
 - `code-review` — review changes against project standards and the spec, then look for behaviour no test protects and claims the diff does not bear out.
 - `triage` — verify each review finding before anyone acts on it: one verdict and one route per finding, every finding logged.
