@@ -101,10 +101,34 @@ them into briefs.
 
 ## Waiting
 
-Don't hold a long wait on one agent while others need you. Use bounded waits,
-check `herdr agent list`, and come back. A `blocked` agent is showing an
-approval or question: read it with `herdr agent read` and ask the user before
-answering.
+A worker finishes in its own pane, and nothing tells you. If your turn ended
+without a wait running, the finished work sits there until the user asks about
+it. So keep one background wait for each worker and reviewer that is working.
+In Claude Code, run the wait with Bash and `run_in_background`. When the
+command exits, it wakes you.
+
+- When you send a prompt, send and wait in one background command. A separate
+  wait can start before the agent does, and then it returns at once:
+  `herdr agent prompt w-<task-id> "<prompt>" --wait --timeout 1800000`
+- If an agent is already working, wait for it by name:
+  `herdr agent wait w-<task-id> --timeout 1800000`
+
+Each command exits when the agent is `idle`, `done`, or `blocked`, when its
+pane closes, or after 30 minutes. Don't wait for one agent in the foreground
+while others need you.
+
+On each wake-up:
+
+1. Read the pane with `herdr agent read`. If the command failed or timed out,
+   look at `herdr agent list` too. Don't send the prompt again until you know
+   that the agent didn't get it.
+2. Route the result as in the task flow. A `blocked` agent is showing an
+   approval or question, so ask the user before answering.
+3. If the agent is still working, start a new wait for it.
+
+Before you end your turn, make sure that you are running a background wait for
+each worker and reviewer that is still working. Without it, nothing wakes you
+when that agent finishes. Compare `herdr agent list` with your running waits.
 
 ## Other projects
 
@@ -138,6 +162,8 @@ Reconcile the records with live state before acting:
 - A missing agent doesn't mean its task is done. Check commits, reviews, and the PR.
 - A live agent with the expected name may still be the wrong one. Read the pane before prompting.
 - An idle worker with no report: ask it for status.
+- An agent that is still working: start a new background wait for it, because the
+  old one may have ended with your last session.
 - Open outbound requests: ask the other orchestrator for their status.
 - Record anything that doesn't match, and tell the user.
 
