@@ -124,10 +124,11 @@ On each wake-up:
    that the agent didn't get it.
 2. Route the result as in the task flow. A `blocked` agent is showing an
    approval or question, so ask the user before answering.
-3. If the agent is still working, start its wait again.
+3. If the agent is still working, start a new wait for it.
 
-Before you end a turn, compare `herdr agent list` with your running waits.
-Never end a turn while a worker or reviewer is working and has no wait.
+Before you end your turn, make sure that you are running a background wait for
+each worker and reviewer that is still working. Without it, nothing wakes you
+when that agent finishes. Compare `herdr agent list` with your running waits.
 
 ## Other projects
 
