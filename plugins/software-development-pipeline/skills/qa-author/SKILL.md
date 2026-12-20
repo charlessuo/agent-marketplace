@@ -1,19 +1,59 @@
 ---
 name: qa-author
-description: "Write black-box acceptance tests from a change's criteria, without reading its implementation: map every criterion to a test and tag each test with the criteria it covers, find the interface without learning its behaviour, keep tests valid as the product grows, and keep the test environment declared. Use when writing end-to-end or acceptance tests."
+description: "Write black-box acceptance tests from a change's numbered requirements, without reading its implementation: review whether each requirement can be tested, give each one a tagged test that the runner's own report shows passing, find the interface without learning its behaviour, keep tests valid as the product grows, and keep the test environment declared. Use when writing end-to-end or acceptance tests."
 ---
 
-## Every criterion becomes a test
+## What a requirement is
 
-- **At least one test per acceptance criterion.**
-- **Tag each test with the numbers of the criteria it drives,** in the marker your brief gives, on
-  the test itself: in its title or a comment beside it. A tag is what lets anyone, or anything,
-  read the coverage without reading the tests. Every criterion carries at least one tag, and no tag
-  names a criterion the change does not have.
-- **Tag only what the test drives.** A test that sets up criterion 2 to check criterion 3 covers 3.
-- **Cover the edges a criterion names.** Don't invent requirements it doesn't state.
-- **Never skip a criterion the outside can't reach,** such as a crash mid-request. Drive it
+Acceptance criteria are split into numbered requirements, such as 12.3. Each has a Given (the
+starting state), a When (one action) and a Then (one observable result, and where to observe it). A
+criterion that is one requirement can keep its plain number, such as 3.
+
+## Review testability before implementation
+
+Do this only when your brief asks for a testability review. Write no code in this review.
+
+For each requirement, make sure that a test can set up its Given, do its When through a public
+surface, and assert its Then at the place it names. List each requirement that you can't test as
+written, with its number and the reason. Also list a number that holds more than one action or more
+than one observable result.
+
+An empty list lets development start. A list with entries goes back to the spec conversation. Keep
+to the number of rounds in your brief, and don't start writing tests during the review.
+
+## Every requirement needs passing proof
+
+- Write at least one test for each requirement. Set up its Given, do its When, and assert its Then.
+- Tag each test with the numbers of the requirements that it asserts, in the marker your brief
+  gives, such as `covers: 12.3` or `covers: 1.1, 3`. If a criterion has requirements such as 12.1
+  and 12.2, the tag `covers: 12` covers none of them. Don't tag a number that the change doesn't
+  have.
+- Put the tag in the test's title, or in a comment directly above the test's declaration.
+- Tag only what the test asserts. A test that sets up 2.1 to assert 3.1 covers only 3.1.
+- Cover each case that a requirement names. Don't invent requirements that it doesn't state.
+- Never skip a requirement that the outside can't reach, such as a crash mid-request. Drive it
   through the test hooks the project provides for that.
+
+### The runner's result file
+
+Your brief can name a JUnit XML file that proves which tests ran and passed. In that case:
+
+- Have the test runner itself write the file on every complete run. Keep the runner's console
+  summary and its exit code.
+- Never write the XML by hand, copy an earlier report, or leave a tagged test out of the run. Never
+  say that a skipped test, or a test that didn't run, passed.
+- Give each test a name that is unique in its file, and declare it in a form that your brief
+  supports. If a tag can't be matched to one test in the report, it proves nothing.
+- With pytest, run from the workspace with `--rootdir=.` and `--junitxml=<the file>`.
+- With Playwright, use the `junit` reporter together with a console reporter. Set
+  `PLAYWRIGHT_JUNIT_OUTPUT_FILE` to the file, `PLAYWRIGHT_JUNIT_ADD_FILE_ATTRIBUTE` to `1`, and
+  `PLAYWRIGHT_JUNIT_FILE_ROOT` to the workspace.
+- Have git ignore the file.
+
+The file is deleted before the measured run, and a missing, old or inconsistent file is refused. If
+you get a table of requirements back, fix every row that has no passing test before you hand over
+again. A skipped or missing test is no proof. If a test is right and the product fails it, leave the
+test as it is and report the product failure.
 
 ## Find the interface, not the behaviour
 
@@ -37,13 +77,13 @@ Tests that live alongside every other change's tests, and re-run after each one,
 - **Isolated:** they create their own data with unique names, and never depend on another test's
   data or on run order.
 - **Waiting on conditions, never on time:** a response, an element, a log line.
-- **Tolerant of what the criterion leaves open:** wording, layout, ordering and ids it never
+- **Tolerant of what the requirement leaves open:** wording, layout, ordering and ids it never
   promised. Those will change.
 
 ## Other changes' tests aren't yours
 
 Tests that came with another change hold the behaviour it shipped. **Change one only when one of
-your criteria changes that behaviour,** and name the criterion. A test of another change that now
+your requirements changes that behaviour,** and name the requirement. A test of another change that now
 fails is a finding about the product, not a test to bring in line.
 
 ## The environment is yours to keep declared
@@ -58,6 +98,6 @@ fails is a finding about the product, not a test to bring in line.
 
 ## Sent back
 
-- **Told a test is wrong:** fix it to match the criterion. Never loosen it until it passes wrong
+- **Told a test is wrong:** fix it to match the requirement. Never loosen it until it passes wrong
   behaviour.
 - **Told the environment wouldn't start:** fix the environment, not the tests.
