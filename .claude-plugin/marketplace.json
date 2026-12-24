@@ -50,8 +50,8 @@
     {
       "name": "herdr",
       "displayName": "Herdr",
-      "description": "Orchestrate Codex workers and reviewers in Herdr panes: one branch and worktree per task, review loops, and PRs carried through CI to your review.",
-      "version": "0.2.0",
+      "description": "Orchestrate Codex workers and reviewers in Herdr or Rex panes: one branch and worktree per task, review loops, and PRs carried through CI to your review.",
+      "version": "0.3.0",
       "author": {
         "name": "Chao Suo",
         "email": "charlessuo@gmail.com"
